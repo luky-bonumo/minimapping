@@ -1,0 +1,90 @@
+---
+// Jak to funguje: four numbered steps.
+import { home } from '../../content/home.ts';
+
+const { steps } = home;
+---
+<section class="section section--surface section--ruled center" id="jak-to-funguje">
+  <div class="frame">
+    <p class="kicker">{steps.kicker}</p>
+    <h2 class="display h2">{steps.title}</h2>
+    <p class="lead intro">{steps.lead}</p>
+    <ol class="steps">
+      {steps.items.map((s) => (
+        <li>
+          <p class="num" aria-hidden="true">{s.num}</p>
+          <h3>{s.title}</h3>
+          <p class="body">{s.text}</p>
+          <p class="note">{s.note}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="action"><a class="btn" href="#kontakt">{steps.button}</a></p>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin-top: 19px;
+  }
+  .intro {
+    margin-top: 23px;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+    margin-top: 54px;
+    text-align: left;
+  }
+  .steps li {
+    padding-top: 17px;
+    border-top: 2px solid var(--c-accent);
+  }
+  .num {
+    font: 700 clamp(26px, 2.917vw, 42px)/1.2 var(--f-display);
+    color: var(--c-accent);
+  }
+  h3 {
+    margin-top: 15px;
+    font: 400 20px/1.3 var(--f-mono);
+    color: var(--c-text);
+  }
+  .body {
+    margin-top: 11px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--c-muted);
+    text-wrap: pretty;
+  }
+  .note {
+    margin-top: 11px;
+    font: 400 12px/1.4 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-faint);
+  }
+  .action {
+    margin-top: 56px;
+  }
+  @media (max-width: 1023px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 40px;
+    }
+  }
+  @media (max-width: 699px) {
+    .note {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 599px) {
+    .steps {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+      row-gap: 32px;
+    }
+    .action {
+      margin-top: 40px;
+    }
+  }
+</style>

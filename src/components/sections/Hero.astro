@@ -1,0 +1,87 @@
+---
+// Úvodní pás: a thin frame, the heading, one sentence and the picture of the van.
+import { Image } from 'astro:assets';
+import heroImage from '../../assets/logo/hero.png';
+import { home } from '../../content/home.ts';
+
+const { hero } = home;
+---
+<section class="hero">
+  <div class="frame">
+    <div class="panel">
+      <h1 class="display">{hero.title[0]} <br />{hero.title[1]}</h1>
+      <p class="sub">{hero.lead}</p>
+      <div class="picture">
+        <Image
+          src={heroImage}
+          alt={hero.imageAlt}
+          widths={[360, 480, 640, 800, 1100, 1411]}
+          sizes="(min-width: 900px) 800px, calc(90vw - 42px)"
+          format="webp"
+          quality={88}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding-block: 40px 79px;
+  }
+  .panel {
+    padding: 40px;
+    border: 1px solid var(--line-strong);
+  }
+  /* Cap height and line pitch (86.4 px at 1440) of the design's heading; -4px puts Unbounded's caps where the design has them. */
+  h1 {
+    margin-top: -4px;
+    font-size: clamp(50px, 5.556vw, 80px);
+    line-height: 1.08;
+    letter-spacing: 0.01em;
+  }
+  .sub {
+    max-width: 35.5em;
+    margin-top: 20px;
+    font: 400 15px/1.6 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+  /* The design shows the picture 800 px wide (4:3) in the middle of the frame; the picture ends above the frame's lower edge. */
+  .picture {
+    max-width: 800px;
+    margin: 28px auto 0;
+    aspect-ratio: 4 / 3;
+  }
+  .picture img {
+    width: 100%;
+  }
+  /* Below 900 px the heading keeps its two lines; on phones it stacks in three and its longest word fills the frame. */
+  @media (max-width: 899px) {
+    h1 {
+      margin-top: 0;
+      font-size: calc(11.4px + 4.3vw);
+    }
+    .hero {
+      padding-block: 20px 48px;
+    }
+    .panel {
+      padding: 24px 20px 12px;
+    }
+    .sub {
+      font-size: 14px;
+      letter-spacing: 0.05em;
+    }
+    .picture {
+      margin-top: 20px;
+      aspect-ratio: auto;
+    }
+  }
+  @media (max-width: 539px) {
+    h1 {
+      font-size: min(calc(11vw - 10px), 38px);
+    }
+  }
+</style>

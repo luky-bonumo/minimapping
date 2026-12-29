@@ -1,0 +1,45 @@
+---
+// Shell of every page: <html lang="cs">, SEO head, the self-hosted fonts, header, footer.
+import unboundedLatin from '../assets/fonts/unbounded-cs-latin.woff2?url';
+import unboundedExt from '../assets/fonts/unbounded-cs-latin-ext.woff2?url';
+import monoLatin from '../assets/fonts/dm-mono-400-latin.woff2?url';
+import '../styles/global.css';
+import Footer from '../components/chrome/Footer.astro';
+import Header from '../components/chrome/Header.astro';
+import SeoHead from '../components/SeoHead.astro';
+import { ui } from '../content/home.ts';
+
+interface Props {
+  path: string;
+  title: string;
+  description: string;
+  noindex?: boolean;
+  jsonLd?: string;
+  /** No header and footer (the "coming soon" sign). */
+  bare?: boolean;
+}
+const { bare = false, ...props } = Astro.props;
+---
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={unboundedExt} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={monoLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="format-detection" content="telephone=no" />
+    <SeoHead {...props} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{ui.skip}</a>
+    {!bare && <Header />}
+    <main id="main">
+      <slot />
+    </main>
+    {!bare && <Footer />}
+  </body>
+</html>

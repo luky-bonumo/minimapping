@@ -1,0 +1,189 @@
+@import './fonts.css';
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  background: var(--c-bg);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-body);
+  font: 300 1rem/1.65 var(--f-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+a {
+  color: inherit;
+}
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+}
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* Widths of the design: the services and reasons use 1296 px, the framed hero, the steps and the footer 1280 px. */
+.wide,
+.frame {
+  width: 100%;
+  max-width: calc(var(--wide) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.frame {
+  max-width: calc(var(--frame) + 2 * var(--gutter));
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+.section--surface {
+  background: var(--c-surface);
+}
+.section--ruled {
+  border-top: 1px solid var(--line);
+}
+
+.kicker {
+  font: 400 13px/1.25 var(--f-mono);
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+}
+.display {
+  font: 700 1rem/1.02 var(--f-display);
+  text-transform: uppercase;
+  color: var(--c-text);
+  text-wrap: balance;
+}
+/* Cap height and line pitch of the design's headings at 1440 px (there in a substitute font, 57.6 px). */
+.h2 {
+  font-size: clamp(25px, 3.611vw, 52px);
+  line-height: 1.108;
+  letter-spacing: 0.01em;
+}
+.lead {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.center {
+  text-align: center;
+}
+.center .lead {
+  margin-inline: auto;
+}
+/* No short last line under a centred heading on phones and tablets. */
+@media (max-width: 899px) {
+  .center .lead {
+    text-wrap: balance;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 34px;
+  border: 1px solid var(--c-accent);
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font: 400 14px/1 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  .btn:hover {
+    background: var(--c-accent-hover);
+    border-color: var(--c-accent-hover);
+  }
+}
+.btn:focus-visible {
+  outline-color: #fff;
+}
+.btn--ghost {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.34);
+  color: var(--c-text);
+}
+@media (hover: hover) {
+  .btn--ghost:hover {
+    background: transparent;
+    border-color: #fff;
+    color: #fff;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  font: 400 14px/1.2 var(--f-mono);
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

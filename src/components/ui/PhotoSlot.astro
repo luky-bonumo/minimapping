@@ -1,0 +1,49 @@
+---
+// A place for a photo we don't have yet: the design's tinted box, without
+// the design's own "Foto · …" note, which is meant for the designer, not the visitor. When a photo arrives, `src` gets it.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  tone: 'teal' | 'plum' | 'green' | 'ink';
+  src?: ImageMetadata;
+  alt?: string;
+  sizes?: string;
+}
+const { tone, src, alt = '', sizes = '(min-width: 900px) 610px, 100vw' } = Astro.props;
+---
+{
+  src ? (
+    <Image class="photo" src={src} alt={alt} widths={[400, 640, 960, 1280]} sizes={sizes} format="webp" quality={82} loading="lazy" />
+  ) : (
+    <div class:list={['slot', tone]} aria-hidden="true" />
+  )
+}
+
+<style>
+  .photo,
+  .slot {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  /* On phones an empty place is only a low strip: a column of large empty boxes would look like photos that failed to load. */
+  @media (max-width: 699px) {
+    .slot {
+      aspect-ratio: 4 / 1;
+    }
+  }
+  .teal {
+    background: #10232a;
+  }
+  .plum {
+    background: #1d1520;
+  }
+  .green {
+    background: #13221b;
+  }
+  .ink {
+    background: #10171d;
+  }
+</style>

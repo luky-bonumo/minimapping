@@ -1,0 +1,31 @@
+---
+// The full website: one page, in the design's order: hero, kdo jsme, služby, jak to funguje, ukázky, proč MINIMAPPING, kontakt;
+// header and footer come from the layout.
+import About from '../sections/About.astro';
+import Contact from '../sections/Contact.astro';
+import Gallery from '../sections/Gallery.astro';
+import Hero from '../sections/Hero.astro';
+import Services from '../sections/Services.astro';
+import Steps from '../sections/Steps.astro';
+import Why from '../sections/Why.astro';
+import { seo } from '../../content/home.ts';
+import Base from '../../layouts/Base.astro';
+import { graph, organization, website } from '../../lib/seo/jsonld.ts';
+
+interface Props {
+  path?: string;
+  /** True for the unfinished site at /nahled: search engines must not list it. */
+  noindex?: boolean;
+}
+const { path = '/', noindex = false } = Astro.props;
+const jsonLd = graph([organization({ description: seo.description }), website()]);
+---
+<Base path={path} title={seo.title} description={seo.description} noindex={noindex} jsonLd={noindex ? undefined : jsonLd}>
+  <Hero />
+  <About />
+  <Services />
+  <Steps />
+  <Gallery />
+  <Why />
+  <Contact />
+</Base>

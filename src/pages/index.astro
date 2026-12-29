@@ -1,0 +1,7 @@
+---
+// The home page: the "coming soon" sign while `comingSoon` is true (src/config/site.ts), the full website once it is false.
+import ComingSoon from '../components/pages/ComingSoon.astro';
+import FullSite from '../components/pages/FullSite.astro';
+import { comingSoon } from '../config/site.ts';
+---
+{comingSoon ? <ComingSoon /> : <FullSite />}

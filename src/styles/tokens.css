@@ -1,0 +1,33 @@
+/* Colours and measures of the design. */
+:root {
+  --c-bg: #000;
+  --c-surface: #0a1318;
+  --c-text: #f1f3f8;
+  --c-body: rgb(255 255 255 / 0.82);
+  --c-muted: rgb(255 255 255 / 0.68);
+  --c-faint: rgb(255 255 255 / 0.58);
+  --c-accent: #17c7d6;
+  --c-accent-hover: #4fd8e4;
+  --c-on-accent: #00151a;
+
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.18);
+  --line-field: rgb(255 255 255 / 0.25);
+
+  --f-display: 'Unbounded', 'Poppins', 'Arial Black', sans-serif;
+  --f-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'DM Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* The design's side margin: 5 % of the width, 72 px at 1440. */
+  --gutter: clamp(20px, 5vw, 72px);
+  --wide: 1296px;
+  --frame: 1280px;
+  --header-h: 88px;
+  --section-y: clamp(64px, 6.67vw, 96px);
+}
+
+@media (max-width: 899px) {
+  :root {
+    --header-h: 68px;
+  }
+}

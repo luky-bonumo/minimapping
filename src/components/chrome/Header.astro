@@ -1,0 +1,172 @@
+---
+// Header of the design: logo, five links, "Chci nabídku". Below 900 px the links fold into a menu; the button stays.
+import { Image } from 'astro:assets';
+import mark from '../../assets/logo/mark.png';
+import { nav, ui } from '../../content/home.ts';
+import { homeHref, sectionHref } from '../../lib/links.ts';
+---
+<header class="site-header">
+  <div class="wide bar">
+    <a class="logo" href={homeHref(Astro.url.pathname)} aria-label={ui.homeLabel}>
+      <Image src={mark} alt="" width={176} height={143} format="webp" quality={85} loading="eager" />
+    </a>
+    <nav class="links" aria-label="Hlavní menu">
+      <ul>
+        {nav.map((n) => <li><a href={sectionHref(Astro.url.pathname, n.id)}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="actions">
+      <a class="btn btn--header" href={sectionHref(Astro.url.pathname, 'kontakt')}>{ui.cta}</a>
+      <details class="menu" data-menu>
+        <summary aria-label={ui.menu}>
+          <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </summary>
+        <nav class="panel" aria-label="Mobilní menu">
+          <ul>
+            {nav.map((n) => <li><a href={sectionHref(Astro.url.pathname, n.id)}>{n.label}</a></li>)}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<script>
+  import '../../scripts/menu.ts';
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #000;
+    border-bottom: 1px solid var(--line);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: var(--header-h);
+  }
+  .logo {
+    flex: none;
+    display: block;
+  }
+  .logo img {
+    width: 88px;
+    height: auto;
+  }
+  .links ul {
+    display: flex;
+    gap: 32px;
+  }
+  .links a {
+    display: block;
+    padding: 8px 0;
+    color: var(--c-text);
+    font: 400 14px/1.3 var(--f-mono);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  @media (hover: hover) {
+    .links a:hover {
+      color: var(--c-accent);
+    }
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn--header {
+    min-height: 40px;
+    padding: 0 26px;
+  }
+  .menu {
+    display: none;
+  }
+  /* Touch: links and the button are at least 44 px high (landscape tablets). */
+  @media (pointer: coarse) {
+    .links a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0;
+    }
+    .btn--header {
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 899px) {
+    .links {
+      display: none;
+    }
+    .logo img {
+      width: 68px;
+    }
+    .btn--header {
+      min-height: 44px;
+      padding: 0 18px;
+      font-size: 13px;
+    }
+    .menu {
+      display: block;
+      position: relative;
+    }
+    .menu summary {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      /* The bars (22 px) end at the content edge. */
+      margin-right: -11px;
+      cursor: pointer;
+      list-style: none;
+    }
+    .menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .bars {
+      display: grid;
+      gap: 6px;
+      width: 22px;
+    }
+    .bars span {
+      height: 2px;
+      background: var(--c-text);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .menu[open] .bars span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+    .menu[open] .bars span:nth-child(2) {
+      opacity: 0;
+    }
+    .menu[open] .bars span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+    .panel {
+      position: fixed;
+      inset: calc(var(--header-h) + 1px) 0 auto 0;
+      max-height: calc(100dvh - var(--header-h) - 1px);
+      overflow-y: auto;
+      padding: 8px var(--gutter) 24px;
+      background: #000;
+      border-bottom: 1px solid var(--line);
+    }
+    .panel li + li {
+      border-top: 1px solid var(--line);
+    }
+    .panel a {
+      display: block;
+      padding: 16px 0;
+      color: var(--c-text);
+      font: 400 16px/1.3 var(--f-mono);
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+  }
+</style>

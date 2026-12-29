@@ -1,0 +1,27 @@
+---
+// Kdo jsme. "Více o nás" leads to the reasons, the only other place that tells who they are.
+import { home } from '../../content/home.ts';
+
+const { about } = home;
+---
+<section class="section section--ruled center" id="kdo-jsme">
+  <div class="wide">
+    <p class="kicker">{about.kicker}</p>
+    <h2 class="display h2">{about.title[0]} <br />{about.title[1]}</h2>
+    <p class="lead text">{about.text}</p>
+    <p class="action"><a class="btn" href="#proc-my">{about.button}</a></p>
+  </div>
+</section>
+
+<style>
+  h2 {
+    margin-top: 19px;
+  }
+  .text {
+    max-width: 680px;
+    margin-top: 28px;
+  }
+  .action {
+    margin-top: 36px;
+  }
+</style>

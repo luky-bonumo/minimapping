@@ -1,0 +1,165 @@
+---
+// Footer of the design. The company line and the social links appear only when their data is known
+// (src/config/business.ts).
+import { Image } from 'astro:assets';
+import mark from '../../assets/logo/mark.png';
+import { business, company, links } from '../../config/business.ts';
+import { home, nav } from '../../content/home.ts';
+import { sectionHref } from '../../lib/links.ts';
+
+const { footer } = home;
+const socials = [
+  { label: 'YouTube', href: links.youtube },
+  { label: 'Facebook', href: links.facebook },
+  { label: 'Instagram', href: links.instagram },
+].filter((s): s is { label: string; href: string } => s.href !== null);
+---
+<footer class="site-footer">
+  <div class="frame">
+    <div class="cols">
+      <div class="brand">
+        <Image class="mark" src={mark} alt="" width={268} height={218} format="webp" quality={85} loading="lazy" />
+        <p>{footer.text}</p>
+      </div>
+      <nav aria-label="Menu v patičce">
+        <p class="head">{footer.menu}</p>
+        <ul>
+          {nav.map((n) => <li><a href={sectionHref(Astro.url.pathname, n.id)}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <p class="head">{footer.contact}</p>
+        <ul>
+          <li><a href={business.phoneHref}>{business.phone.replace(/ /g, ' ')}</a></li>
+          <li><a href={business.emailHref}>{business.email}</a></li>
+          <li>{business.area}</li>
+        </ul>
+      </div>
+      {socials.length > 0 && (
+        <div>
+          <p class="head">{footer.follow}</p>
+          <ul>
+            {socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+    <div class="legal">
+      <p>{footer.copyright}</p>
+      {(company.ic || company.dic) && (
+        <p>{[company.ic && `IČ: ${company.ic}`, company.dic && `DIČ: ${company.dic}`].filter(Boolean).join(' · ')}</p>
+      )}
+      {company.seat && <p>Sídlo: {company.seat}</p>}
+      <p class="privacy"><a href="/ochrana-osobnich-udaju">{footer.privacy}</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--line);
+    padding-block: 64px 26px;
+    background: #000;
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 432px 264px 324px 1fr;
+  }
+  .brand .mark {
+    width: 134px;
+    height: auto;
+    margin-top: 3px;
+  }
+  .brand p {
+    max-width: 330px;
+    margin-top: 16px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--c-muted);
+  }
+  .head {
+    margin-bottom: 3px;
+    font: 400 12px/1.25 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-faint);
+  }
+  li {
+    font: 400 13px/1.4 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: #e0e3e8;
+    line-height: 27px;
+  }
+  li a {
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  @media (hover: hover) {
+    li a:hover,
+    .legal a:hover {
+      color: var(--c-accent);
+    }
+  }
+  .legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 32px;
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font: 400 12px/1.5 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-faint);
+  }
+  .privacy {
+    margin-left: auto;
+  }
+  .legal a {
+    text-decoration: none;
+  }
+  /* Touch: links are at least 44 px high. */
+  @media (max-width: 899px), (pointer: coarse) {
+    li {
+      line-height: 44px;
+    }
+    li a {
+      display: inline-block;
+    }
+    .legal p {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .legal a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+  @media (max-width: 699px) {
+    .head,
+    .legal {
+      font-size: 13px;
+    }
+  }
+  @media (max-width: 1199px) {
+    .cols {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px 32px;
+    }
+    .brand {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 599px) {
+    .cols {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .legal {
+      flex-direction: column;
+    }
+    .privacy {
+      margin-left: 0;
+    }
+  }
+</style>

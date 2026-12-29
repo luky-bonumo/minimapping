@@ -1,0 +1,239 @@
+---
+// Kontakt: the inquiry form, the phone and the e-mail. The form does not send yet: the mailbox
+// comes later. Until then the line under the heading says so, and src/scripts/form.ts checks the fields and shows the phone
+// number instead of pretending to have sent the message.
+import { business } from '../../config/business.ts';
+import { home } from '../../content/home.ts';
+
+const { contact } = home;
+const f = contact.fields;
+const phone = business.phone.replaceAll(' ', '\u00a0');
+---
+<section class="section section--surface section--ruled center" id="kontakt">
+  <div class="wide">
+    <h2 class="display h2">{contact.title}</h2>
+    <p class="sub">
+      <span>{contact.offlineLead[0]}</span>{' '}
+      <span>{contact.offlineLead[1]} <a href={business.phoneHref}>{phone}</a></span>
+    </p>
+    <form
+      class="card"
+      method="post"
+      data-inquiry
+      autocomplete="on"
+    >
+      <div class="fields">
+        <label class="field">
+          <span>{f.name}<abbr title={f.required}>*</abbr></span>
+          <input name="name" type="text" required maxlength="100" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>{f.town}<abbr title={f.required}>*</abbr></span>
+          <input name="town" type="text" required maxlength="100" autocomplete="address-level2" />
+        </label>
+        <label class="field">
+          <span>{f.email}<abbr title={f.required}>*</abbr></span>
+          <input name="email" type="email" required maxlength="254" autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>{f.phone}</span>
+          <input name="phone" type="tel" maxlength="40" autocomplete="tel" />
+        </label>
+        <label class="field field--wide">
+          <span>{f.message}<abbr title={f.required}>*</abbr></span>
+          <textarea name="message" required maxlength="4000" rows="3" placeholder={f.messageHint}></textarea>
+        </label>
+      </div>
+      <p class="action"><button class="btn send" type="submit">{contact.button}</button></p>
+      <p class="status" role="status" tabindex="-1" data-status hidden>
+        {contact.offline} <a href={business.phoneHref}>{phone}</a>.
+      </p>
+    </form>
+    <p class="direct">
+      <a href={business.phoneHref}>{phone}</a> <span class="dot" aria-hidden="true">·</span>{' '}<a href={business.emailHref}>{business.email}</a>
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/form.ts';
+</script>
+
+<style>
+  .sub {
+    margin-top: 12px;
+    font: 400 14px/1.5 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+    text-wrap: balance;
+  }
+  .sub a {
+    color: var(--c-text);
+    text-underline-offset: 0.25em;
+  }
+  .card {
+    max-width: 786px;
+    margin: 42px auto 0;
+    padding: 32px;
+    border: 1px solid var(--line);
+    background: #000;
+    text-align: left;
+  }
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  .field {
+    display: block;
+  }
+  .field--wide {
+    grid-column: 1 / -1;
+  }
+  .field span {
+    display: block;
+    margin-bottom: 12px;
+    font: 400 12px/1.1 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-muted);
+  }
+  .field abbr {
+    text-decoration: none;
+  }
+  input,
+  textarea {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line-field);
+    border-radius: 0;
+    background: transparent;
+    color: var(--c-text);
+    font: 300 15px/1.5 var(--f-body);
+    transition: border-color 0.2s;
+    /* Keeps the label visible under the sticky header when the browser scrolls to a field. */
+    scroll-margin-top: 48px;
+  }
+  textarea {
+    height: 83px;
+    min-height: 83px;
+    padding-top: 6px;
+    resize: vertical;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #7d7f83;
+    opacity: 1;
+  }
+  @media (hover: hover) {
+    input:hover,
+    textarea:hover {
+      border-bottom-color: rgb(255 255 255 / 0.5);
+    }
+  }
+  input:focus,
+  textarea:focus {
+    border-bottom-color: var(--c-accent);
+    outline: none;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 2px;
+  }
+  input:user-invalid,
+  textarea:user-invalid {
+    border-bottom-color: #ff8f8f;
+  }
+  .action {
+    margin-top: 26px;
+  }
+  .send {
+    min-height: 46px;
+    padding: 0 40px;
+  }
+  .status {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border-left: 2px solid var(--c-accent);
+    background: var(--c-surface);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--c-text);
+  }
+  .status a {
+    display: inline-block;
+    color: var(--c-accent);
+    text-underline-offset: 0.2em;
+  }
+  .direct {
+    margin-top: 34px;
+    font: 400 15px/1.4 var(--f-mono);
+    letter-spacing: 0.08em;
+    color: var(--c-text);
+  }
+  .direct a {
+    text-decoration: none;
+  }
+  @media (hover: hover) {
+    .direct a:hover {
+      color: var(--c-accent);
+    }
+  }
+  /* 16 px on phones and tablets: below that, iOS zooms the page when a field gets the focus. */
+  @media (max-width: 1099px) {
+    input,
+    textarea {
+      font-size: 16px;
+    }
+  }
+  /* Touch: links are at least 44 px high. */
+  @media (max-width: 899px), (pointer: coarse) {
+    .direct {
+      margin-top: 24px;
+    }
+    .direct a,
+    .sub a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    /* The 44 px of a link inside a sentence must not push its lines apart. */
+    .sub a {
+      margin-block: -11px;
+    }
+    .status a {
+      padding-block: 10px;
+      margin-block: -10px;
+    }
+  }
+  @media (max-width: 699px) {
+    .field span {
+      font-size: 13px;
+    }
+    .card {
+      padding: 24px 20px;
+      margin-top: 32px;
+    }
+    .fields {
+      grid-template-columns: 1fr;
+    }
+    .send {
+      width: 100%;
+    }
+    .direct a {
+      display: flex;
+      justify-content: center;
+    }
+    .direct .dot {
+      display: none;
+    }
+  }
+  @media (max-width: 719px) {
+    .sub > span {
+      display: block;
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+---
+// /nahled: the full website while the sign is on the home page, so the work in progress can be seen online. Not in search engines.
+// Once `comingSoon` is false, this page isn't built and the address answers 404.
+import FullSite from '../components/pages/FullSite.astro';
+import { comingSoon } from '../config/site.ts';
+
+export const getStaticPaths = () => (comingSoon ? [{ params: { nahled: 'nahled' } }] : []);
+---
+<FullSite path="/nahled" noindex />
