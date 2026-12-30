@@ -4,7 +4,7 @@ Tohle je složka s celým webem. Upravuje ho za tebe Claude Code: napíšeš mu 
 
 ## Poprvé
 1. Rozbal složku na stálé místo v počítači, třeba do Dokumentů. Nepřesouvej ji potom.
-2. V e-mailu od GitHubu přijmi pozvánku k projektu.
+2. V e-mailu od GitHubu přijmi pozvánku k projektu. V nastavení GitHubu si zapni dvoufázové přihlášení, ať ti nikdo účet nezneužije.
 3. Otevři aplikaci Claude a v ní záložku **Code**. Potřebuješ placené předplatné Claude.
 4. Vyber **Local**, pak **Open folder…** a označ tuhle složku.
 5. Napiš: **„Připrav mi počítač na úpravy webu.“** Claude zkontroluje, co chybí, a provede tě instalací i přihlášením ke GitHubu. Hesla zadávej jen v prohlížeči, nikdy do chatu.
@@ -32,6 +32,9 @@ Až bude web hotový, napiš: **„Vypni cedulku a zveřejni web.“**
 - **Cena za příjezd 20 000 Kč:** je s DPH, nebo bez?
 - **Poptávkový formulář:** zatím nic neodesílá, protože neexistuje schránka info@minimapping.cz.
 - **Ochrana osobních údajů:** text si nech zkontrolovat, až budou doplněné údaje firmy.
+
+## Pozor, složka je veřejná
+Celý obsah téhle složky si může na GitHubu kdokoli přečíst. Nedávej do ní hesla, smlouvy ani nic soukromého, a jen fotky, které smíš použít.
 
 ## Co řeší Luky
 Hosting na Vercelu, připojení domény a přístupy. DNS u Forpsi nastavuješ ty podle zprávy od Lukyho.
